@@ -1,0 +1,907 @@
+{
+ "about": "Halcyon Bay weapon models. Godot space: -Z = barrel, +Y = up, +X = right, origin = right-hand grip. Att_* meshes are authored in place (hide by default); hide Mag while Att_ExtMag is shown.",
+ "finish_material": "M_Weapon_Finish",
+ "weapons": [
+  {
+   "id": "knife",
+   "file": "knife.glb",
+   "tris": 40000,
+   "size": [
+    0.025,
+    0.083,
+    0.32
+   ],
+   "aabb_min": [
+    -0.0126,
+    -0.042,
+    -0.248
+   ],
+   "aabb_max": [
+    0.0125,
+    0.0407,
+    0.072
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_Knife_Rodin"
+   ],
+   "markers": {
+    "Grip_L": [
+     0.0,
+     0.0,
+     0.03
+    ],
+    "Muzzle": [
+     0.0,
+     0.0117,
+     -0.248
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/knife main + opposite), generation aecaaa8e-0965-46e0-aeeb-42a675340a2e; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {}
+  },
+  {
+   "id": "bat",
+   "file": "bat.glb",
+   "tris": 40000,
+   "size": [
+    0.074,
+    0.073,
+    0.83
+   ],
+   "aabb_min": [
+    -0.037,
+    -0.0365,
+    -0.69
+   ],
+   "aabb_max": [
+    0.0369,
+    0.0366,
+    0.14
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_Bat_Rodin"
+   ],
+   "markers": {
+    "Grip_L": [
+     0.0,
+     0.0,
+     0.085
+    ],
+    "Muzzle": [
+     0.0,
+     0.0,
+     -0.69
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/bat main + opposite), generation c341d33f-8414-4f54-b141-08881801b26d; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {}
+  },
+  {
+   "id": "crowbar",
+   "file": "crowbar.glb",
+   "tris": 40000,
+   "size": [
+    0.054,
+    0.053,
+    0.603
+   ],
+   "aabb_min": [
+    -0.0269,
+    -0.0265,
+    -0.5013
+   ],
+   "aabb_max": [
+    0.0268,
+    0.0266,
+    0.1017
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_Crowbar_Rodin"
+   ],
+   "markers": {
+    "Grip_L": [
+     0.0,
+     0.0,
+     0.0618
+    ],
+    "Muzzle": [
+     0.0,
+     0.0,
+     -0.5013
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/bat main + opposite (variant of the Rodin bat, x0.727)), generation c341d33f-8414-4f54-b141-08881801b26d; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {}
+  },
+  {
+   "id": "pistol",
+   "file": "pistol.glb",
+   "tris": 40436,
+   "size": [
+    0.034,
+    0.138,
+    0.204
+   ],
+   "aabb_min": [
+    -0.017,
+    -0.0677,
+    -0.155
+   ],
+   "aabb_max": [
+    0.0169,
+    0.0701,
+    0.049
+   ],
+   "meshes": [
+    "Att_Flashlight",
+    "Att_Scope",
+    "Att_Suppressor",
+    "Body"
+   ],
+   "attachments": [
+    "Att_Flashlight",
+    "Att_Scope",
+    "Att_Suppressor"
+   ],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_Pistol_Rodin",
+    "P_GunMetal",
+    "P_GunMetalDark",
+    "P_GunPolymer",
+    "P_White",
+    "P_Window"
+   ],
+   "markers": {
+    "Eject": [
+     0.014,
+     0.0583,
+     -0.052
+    ],
+    "Flashlight": [
+     0.0,
+     0.0128,
+     -0.159
+    ],
+    "Grip_L": [
+     -0.0038,
+     -0.0218,
+     -0.0242
+    ],
+    "Muzzle": [
+     0.0,
+     0.0542,
+     -0.155
+    ],
+    "Muzzle_Suppressed": [
+     0.0,
+     0.0542,
+     -0.28
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/pistol main + opposite), generation 9538907d-7d05-43fc-86d4-b9ce2c3a6ce2; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Mag": "procedural magazine is 34 x 72 mm, the Rodin grip only ~31 x 59 mm: it would stick out of the grip; the Rodin body already contains the magazine",
+    "Att_ExtMag": "same footprint as the old Mag (34 x 72 mm): sticks out of the slimmer Rodin grip"
+   }
+  },
+  {
+   "id": "heavy_pistol",
+   "file": "heavy_pistol.glb",
+   "tris": 40000,
+   "size": [
+    0.047,
+    0.192,
+    0.284
+   ],
+   "aabb_min": [
+    -0.0236,
+    -0.0942,
+    -0.2158
+   ],
+   "aabb_max": [
+    0.0235,
+    0.0976,
+    0.0682
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_HeavyPistol_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.0195,
+     0.0812,
+     -0.0724
+    ],
+    "Flashlight": [
+     0.0,
+     0.0178,
+     -0.2214
+    ],
+    "Grip_L": [
+     -0.0053,
+     -0.0303,
+     -0.0337
+    ],
+    "Muzzle": [
+     0.0,
+     0.0755,
+     -0.2158
+    ],
+    "Muzzle_Suppressed": [
+     0.0,
+     0.0755,
+     -0.3898
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/pistol main + opposite (variant of the Rodin pistol, x1.392)), generation 9538907d-7d05-43fc-86d4-b9ce2c3a6ce2; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "smg",
+   "file": "smg.glb",
+   "tris": 40000,
+   "size": [
+    0.069,
+    0.301,
+    0.61
+   ],
+   "aabb_min": [
+    -0.0351,
+    -0.14,
+    -0.381
+   ],
+   "aabb_max": [
+    0.0342,
+    0.1605,
+    0.229
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_Smg_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.022,
+     0.105,
+     -0.141
+    ],
+    "Grip_L": [
+     0.0,
+     0.01,
+     -0.27
+    ],
+    "Muzzle": [
+     0.0,
+     0.097,
+     -0.381
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/smg main + opposite), generation 633eb66b-bb48-4d9c-b1fc-62e5cf2d0beb; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_ExtMag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Grip": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Suppressor": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "pump_shotgun",
+   "file": "pump_shotgun.glb",
+   "tris": 40000,
+   "size": [
+    0.067,
+    0.208,
+    1.02
+   ],
+   "aabb_min": [
+    -0.0337,
+    -0.127,
+    -0.749
+   ],
+   "aabb_max": [
+    0.0336,
+    0.0807,
+    0.271
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_PumpShotgun_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.022,
+     0.048,
+     -0.189
+    ],
+    "Grip_L": [
+     0.0,
+     -0.019,
+     -0.41
+    ],
+    "Muzzle": [
+     0.0,
+     0.0556,
+     -0.749
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/pump_shotgun main + opposite), generation 4f3e5f0f-fa2e-411e-94e5-30911963ae3d; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_ExtMag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Suppressor": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "auto_shotgun",
+   "file": "auto_shotgun.glb",
+   "tris": 40000,
+   "size": [
+    0.069,
+    0.214,
+    1.053
+   ],
+   "aabb_min": [
+    -0.0348,
+    -0.1311,
+    -0.7732
+   ],
+   "aabb_max": [
+    0.0347,
+    0.0833,
+    0.2798
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_AutoShotgun_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.0227,
+     0.0496,
+     -0.1951
+    ],
+    "Grip_L": [
+     0.0,
+     -0.0196,
+     -0.4233
+    ],
+    "Muzzle": [
+     0.0,
+     0.0574,
+     -0.7732
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/pump_shotgun main + opposite (variant of the Rodin pump_shotgun, x1.032)), generation 4f3e5f0f-fa2e-411e-94e5-30911963ae3d; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_ExtMag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Grip": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Suppressor": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "assault_rifle",
+   "file": "assault_rifle.glb",
+   "tris": 40000,
+   "size": [
+    0.103,
+    0.33,
+    0.93
+   ],
+   "aabb_min": [
+    -0.0497,
+    -0.15,
+    -0.647
+   ],
+   "aabb_max": [
+    0.0538,
+    0.1795,
+    0.283
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_AssaultRifle_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.0384,
+     0.095,
+     -0.127
+    ],
+    "Grip_L": [
+     0.0,
+     0.078,
+     -0.3
+    ],
+    "Muzzle": [
+     0.0,
+     0.12,
+     -0.647
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/assault_rifle main + opposite), generation 2365f583-c401-4aa6-a474-ee85b0222882; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_ExtMag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Grip": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Suppressor": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "carbine",
+   "file": "carbine.glb",
+   "tris": 40000,
+   "size": [
+    0.091,
+    0.291,
+    0.821
+   ],
+   "aabb_min": [
+    -0.0438,
+    -0.1324,
+    -0.5712
+   ],
+   "aabb_max": [
+    0.0475,
+    0.1585,
+    0.2499
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_Carbine_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.0339,
+     0.0839,
+     -0.1121
+    ],
+    "Grip_L": [
+     0.0,
+     0.0689,
+     -0.2648
+    ],
+    "Muzzle": [
+     0.0,
+     0.1059,
+     -0.5712
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/assault_rifle main + opposite (variant of the Rodin assault_rifle, x0.883)), generation 2365f583-c401-4aa6-a474-ee85b0222882; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_ExtMag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Grip": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Suppressor": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "marksman_rifle",
+   "file": "marksman_rifle.glb",
+   "tris": 40000,
+   "size": [
+    0.169,
+    0.307,
+    1.122
+   ],
+   "aabb_min": [
+    -0.0682,
+    -0.0898,
+    -0.8231
+   ],
+   "aabb_max": [
+    0.1005,
+    0.2168,
+    0.299
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_MarksmanRifle_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.0368,
+     0.0898,
+     -0.1319
+    ],
+    "Grip_L": [
+     0.0,
+     0.0224,
+     -0.2693
+    ],
+    "Muzzle": [
+     0.0,
+     0.096,
+     -0.8231
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/sniper_rifle main + opposite (variant of the Rodin sniper_rifle, x0.898)), generation a000b55a-20cc-4738-b495-5a00d03e7ee1; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_ExtMag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Grip": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Suppressor": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "sniper_rifle",
+   "file": "sniper_rifle.glb",
+   "tris": 40000,
+   "size": [
+    0.188,
+    0.342,
+    1.25
+   ],
+   "aabb_min": [
+    -0.076,
+    -0.1001,
+    -0.917
+   ],
+   "aabb_max": [
+    0.1119,
+    0.2416,
+    0.3331
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_SniperRifle_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.041,
+     0.1,
+     -0.147
+    ],
+    "Grip_L": [
+     0.0,
+     0.025,
+     -0.3
+    ],
+    "Muzzle": [
+     0.0,
+     0.107,
+     -0.917
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/sniper_rifle main + opposite), generation a000b55a-20cc-4738-b495-5a00d03e7ee1; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_ExtMag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Suppressor": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)"
+   }
+  },
+  {
+   "id": "grenade",
+   "file": "grenade.glb",
+   "tris": 464,
+   "size": [
+    0.075,
+    0.126,
+    0.068
+   ],
+   "aabb_min": [
+    -0.0442,
+    -0.05,
+    -0.0372
+   ],
+   "aabb_max": [
+    0.0308,
+    0.0759,
+    0.0308
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "P_Chrome",
+    "P_GunMetal",
+    "P_GunMetalDark",
+    "P_HazardYellow",
+    "P_OliveDrab",
+    "P_Steel"
+   ],
+   "markers": {}
+  },
+  {
+   "id": "molotov",
+   "file": "molotov.glb",
+   "tris": 408,
+   "size": [
+    0.071,
+    0.296,
+    0.071
+   ],
+   "aabb_min": [
+    -0.0354,
+    -0.062,
+    -0.0354
+   ],
+   "aabb_max": [
+    0.0354,
+    0.234,
+    0.0354
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "P_Charcoal",
+    "P_Coral",
+    "P_Cream",
+    "P_LeafDark",
+    "P_ShirtWhite"
+   ],
+   "markers": {
+    "Muzzle": [
+     0.007,
+     0.234,
+     -0.003
+    ]
+   }
+  },
+  {
+   "id": "rocket_launcher",
+   "file": "rocket_launcher.glb",
+   "tris": 40000,
+   "size": [
+    0.203,
+    0.428,
+    1.26
+   ],
+   "aabb_min": [
+    -0.1017,
+    -0.1,
+    -0.5599
+   ],
+   "aabb_max": [
+    0.1009,
+    0.3275,
+    0.7
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_RocketLauncher_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.0,
+     0.149,
+     0.7
+    ],
+    "Grip_L": [
+     0.0,
+     0.088,
+     -0.222
+    ],
+    "Muzzle": [
+     0.0,
+     0.152,
+     -0.375
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/rocket_launcher main + opposite), generation a9cfbf85-0049-456e-a4b5-c2594d6acdd6; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Mag": "the warhead is part of the Rodin body (no separate mesh): it stays visible after firing (spec hide_mag_when_empty has nothing to hide)"
+   }
+  },
+  {
+   "id": "grenade_launcher",
+   "file": "grenade_launcher.glb",
+   "tris": 40000,
+   "size": [
+    0.115,
+    0.243,
+    0.715
+   ],
+   "aabb_min": [
+    -0.0577,
+    -0.0567,
+    -0.3177
+   ],
+   "aabb_max": [
+    0.0572,
+    0.1859,
+    0.3972
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "M_GrenadeLauncher_Rodin"
+   ],
+   "markers": {
+    "Eject": [
+     0.0,
+     0.0846,
+     0.3972
+    ],
+    "Grip_L": [
+     0.0,
+     0.0499,
+     -0.126
+    ],
+    "Muzzle": [
+     0.0,
+     0.0863,
+     -0.2128
+    ]
+   },
+   "source": "Hyper3D Rodin (rodin_generate Gen-2.5-High, texture_delight, refs Guns/rocket_launcher main + opposite (variant of the Rodin rocket_launcher, x0.567)), generation a9cfbf85-0049-456e-a4b5-c2594d6acdd6; fitted by tools/blender/assets/hyper3d_weapons.py",
+   "skipped_parts": {
+    "Att_Flashlight": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Att_Scope": "not added: Hyper3D weapons get no attachments / separate magazine (user decision 2026-11-17)",
+    "Mag": "the donor's warhead is part of the Rodin body (no separate mesh): it stays visible after firing"
+   }
+  },
+  {
+   "id": "rocket",
+   "file": "rocket.glb",
+   "tris": 364,
+   "size": [
+    0.142,
+    0.142,
+    0.576
+   ],
+   "aabb_min": [
+    -0.0709,
+    -0.0709,
+    -0.275
+   ],
+   "aabb_max": [
+    0.0709,
+    0.0709,
+    0.301
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "P_Charcoal",
+    "P_GunMetalDark",
+    "P_HazardYellow",
+    "P_OliveDrab",
+    "P_Steel"
+   ],
+   "markers": {
+    "Exhaust": [
+     0.0,
+     0.0,
+     0.301
+    ]
+   }
+  },
+  {
+   "id": "grenade_round",
+   "file": "grenade_round.glb",
+   "tris": 276,
+   "size": [
+    0.043,
+    0.043,
+    0.106
+   ],
+   "aabb_min": [
+    -0.0213,
+    -0.0213,
+    -0.0525
+   ],
+   "aabb_max": [
+    0.0213,
+    0.0213,
+    0.0535
+   ],
+   "meshes": [
+    "Body"
+   ],
+   "attachments": [],
+   "has_mag": false,
+   "tintable": false,
+   "materials": [
+    "P_Brass",
+    "P_HazardYellow",
+    "P_OliveDrab",
+    "P_Steel"
+   ],
+   "markers": {
+    "Exhaust": [
+     0.0,
+     0.0,
+     0.053
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,885 @@
+{
+ "_comment": "Rodin animals (hyper3d_animals.py, branch hyper3d-models) and procedural ones (nature_animals.py). Rigid part nodes with origins at the joints, facing -Z in Godot. 'pivots' = rest position of every part node in Godot axes.",
+ "animals": [
+  {
+   "id": "deer",
+   "file": "deer.glb",
+   "kind": "land",
+   "size": [
+    0.664,
+    1.735,
+    1.537
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tail"
+   ],
+   "length": 1.537,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.7912,
+     0.123
+    ],
+    "Head": [
+     0.0,
+     0.9585,
+     -0.3349
+    ],
+    "Leg_FL": [
+     -0.096,
+     0.5819,
+     -0.2045
+    ],
+    "Leg_FR": [
+     0.096,
+     0.5819,
+     -0.2045
+    ],
+    "Leg_RL": [
+     -0.1066,
+     0.6079,
+     0.4099
+    ],
+    "Leg_RR": [
+     0.1066,
+     0.6079,
+     0.4099
+    ],
+    "Tail": [
+     0.0,
+     0.8811,
+     0.6893
+    ]
+   },
+   "tris": 5233,
+   "tags": [
+    "hill",
+    "grazer",
+    "flees"
+   ],
+   "materials": [
+    "M_Deer_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "3465ebaf-35fa-4703-91ba-3a4ccfe62bce",
+    "bang": "68d5c723-0336-4d17-84fd-a50dfefb2f00",
+    "prompt": "ref"
+   },
+   "walk_speed": 1.4,
+   "run_speed": 11.0,
+   "shoulder_height": 1.02,
+   "leg_length": 0.582,
+   "graze_head_pitch_deg": -65.0,
+   "body_radius": 0.384
+  },
+  {
+   "id": "boar",
+   "file": "boar.glb",
+   "kind": "land",
+   "size": [
+    0.433,
+    0.839,
+    1.236
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tail"
+   ],
+   "length": 1.236,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.5105,
+     0.0617
+    ],
+    "Head": [
+     0.0,
+     0.5874,
+     -0.3151
+    ],
+    "Leg_FL": [
+     -0.1274,
+     0.2899,
+     -0.103
+    ],
+    "Leg_FR": [
+     0.1274,
+     0.2899,
+     -0.103
+    ],
+    "Leg_RL": [
+     -0.1008,
+     0.198,
+     0.3974
+    ],
+    "Leg_RR": [
+     0.1008,
+     0.198,
+     0.3974
+    ],
+    "Tail": [
+     0.0,
+     0.5138,
+     0.4856
+    ]
+   },
+   "tris": 5271,
+   "tags": [
+    "hill",
+    "charges"
+   ],
+   "materials": [
+    "M_Boar_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "831a5f96-ede3-4e46-8bf6-dd06ae9d3513",
+    "bang": "0ffffb4f-748e-40e1-ac72-c8479f64080b",
+    "prompt": "ref"
+   },
+   "walk_speed": 1.2,
+   "run_speed": 8.0,
+   "shoulder_height": 0.839,
+   "leg_length": 0.29,
+   "graze_head_pitch_deg": -65.0,
+   "body_radius": 0.309
+  },
+  {
+   "id": "coyote",
+   "file": "coyote.glb",
+   "kind": "land",
+   "size": [
+    0.301,
+    0.787,
+    0.923
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tail"
+   ],
+   "length": 0.923,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.3925,
+     -0.021
+    ],
+    "Head": [
+     0.0,
+     0.5669,
+     -0.2381
+    ],
+    "Leg_FL": [
+     -0.0777,
+     0.3362,
+     -0.1703
+    ],
+    "Leg_FR": [
+     0.0777,
+     0.3362,
+     -0.1703
+    ],
+    "Leg_RL": [
+     -0.0789,
+     0.2069,
+     0.2081
+    ],
+    "Leg_RR": [
+     0.0789,
+     0.2069,
+     0.2081
+    ],
+    "Tail": [
+     0.0,
+     0.3906,
+     0.2453
+    ]
+   },
+   "tris": 5232,
+   "tags": [
+    "hill",
+    "predator",
+    "skittish"
+   ],
+   "materials": [
+    "M_Coyote_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "d269c86c-de13-4347-a522-11f2e54b2081",
+    "bang": "04d9dde0-8421-47b5-947b-e2580960ff7d",
+    "prompt": "text"
+   },
+   "walk_speed": 1.6,
+   "run_speed": 10.0,
+   "shoulder_height": 0.619,
+   "leg_length": 0.336,
+   "graze_head_pitch_deg": -65.0,
+   "body_radius": 0.231
+  },
+  {
+   "id": "dog",
+   "file": "dog.glb",
+   "kind": "land",
+   "size": [
+    0.384,
+    0.719,
+    1.038
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tail"
+   ],
+   "length": 1.038,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.4172,
+     -0.0429
+    ],
+    "Head": [
+     0.0,
+     0.5125,
+     -0.315
+    ],
+    "Leg_FL": [
+     -0.0798,
+     0.3532,
+     -0.2523
+    ],
+    "Leg_FR": [
+     0.0798,
+     0.3532,
+     -0.2523
+    ],
+    "Leg_RL": [
+     -0.0733,
+     0.3611,
+     0.1744
+    ],
+    "Leg_RR": [
+     0.0733,
+     0.3611,
+     0.1744
+    ],
+    "Tail": [
+     0.0,
+     0.4432,
+     0.2589
+    ]
+   },
+   "tris": 5272,
+   "tags": [
+    "city",
+    "pet",
+    "stray"
+   ],
+   "materials": [
+    "M_Dog_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "165ba409-1f21-4e76-b179-49b0405e1d56",
+    "bang": "fc3d5b1d-2051-4ce8-97c9-4e2c858f4e07",
+    "prompt": "ref"
+   },
+   "walk_speed": 1.5,
+   "run_speed": 8.5,
+   "shoulder_height": 0.57,
+   "leg_length": 0.353,
+   "graze_head_pitch_deg": -65.0,
+   "body_radius": 0.259
+  },
+  {
+   "id": "cat",
+   "file": "cat.glb",
+   "kind": "land",
+   "size": [
+    0.167,
+    0.424,
+    0.48
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tail"
+   ],
+   "length": 0.48,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.1817,
+     0.0212
+    ],
+    "Head": [
+     0.0,
+     0.2437,
+     -0.1192
+    ],
+    "Leg_FL": [
+     -0.0211,
+     0.149,
+     -0.0681
+    ],
+    "Leg_FR": [
+     0.0211,
+     0.149,
+     -0.0681
+    ],
+    "Leg_RL": [
+     -0.0372,
+     0.1046,
+     0.1111
+    ],
+    "Leg_RR": [
+     0.0372,
+     0.1046,
+     0.1111
+    ],
+    "Tail": [
+     0.0,
+     0.2558,
+     0.1336
+    ]
+   },
+   "tris": 5272,
+   "tags": [
+    "city",
+    "pet",
+    "stray"
+   ],
+   "materials": [
+    "M_Cat_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "2ce0e28f-18a9-4533-bd56-626f98c14efb",
+    "bang": "54e2d95b-e813-4ad5-991f-18e71aeca77f",
+    "prompt": "text"
+   },
+   "walk_speed": 1.0,
+   "run_speed": 7.0,
+   "shoulder_height": 0.265,
+   "leg_length": 0.149,
+   "graze_head_pitch_deg": -65.0,
+   "body_radius": 0.12
+  },
+  {
+   "id": "rabbit",
+   "file": "rabbit.glb",
+   "kind": "land",
+   "size": [
+    0.118,
+    0.306,
+    0.241
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tail"
+   ],
+   "length": 0.241,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.1154,
+     -0.0129
+    ],
+    "Head": [
+     0.0,
+     0.1657,
+     -0.0592
+    ],
+    "Leg_FL": [
+     -0.0301,
+     0.0496,
+     -0.0492
+    ],
+    "Leg_FR": [
+     0.0301,
+     0.0496,
+     -0.0492
+    ],
+    "Leg_RL": [
+     -0.0356,
+     0.0497,
+     0.0354
+    ],
+    "Leg_RR": [
+     0.0356,
+     0.0497,
+     0.0354
+    ],
+    "Tail": [
+     0.0,
+     0.0486,
+     0.0811
+    ]
+   },
+   "tris": 5825,
+   "tags": [
+    "hill",
+    "park",
+    "flees"
+   ],
+   "materials": [
+    "M_Rabbit_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "3ef688ff-1f8d-4aa1-9c05-51ce2467f408",
+    "bang": "d4fd217e-d5cc-47e9-8c11-b4b76b4ef093",
+    "prompt": "text"
+   },
+   "walk_speed": 0.8,
+   "run_speed": 8.0,
+   "shoulder_height": 0.178,
+   "leg_length": 0.05,
+   "graze_head_pitch_deg": -65.0,
+   "body_radius": 0.06
+  },
+  {
+   "id": "cow",
+   "file": "cow.glb",
+   "kind": "land",
+   "size": [
+    0.998,
+    1.659,
+    2.713
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Leg_FL",
+    "Leg_FR",
+    "Leg_RL",
+    "Leg_RR",
+    "Tail"
+   ],
+   "length": 2.713,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.9852,
+     0.0242
+    ],
+    "Head": [
+     0.0,
+     1.2673,
+     -0.8539
+    ],
+    "Leg_FL": [
+     -0.2216,
+     0.6886,
+     -0.3692
+    ],
+    "Leg_FR": [
+     0.2216,
+     0.6886,
+     -0.3692
+    ],
+    "Leg_RL": [
+     -0.2067,
+     0.7211,
+     0.6535
+    ],
+    "Leg_RR": [
+     0.2067,
+     0.7211,
+     0.6535
+    ],
+    "Tail": [
+     0.0,
+     1.2043,
+     1.0507
+    ]
+   },
+   "tris": 5272,
+   "tags": [
+    "farm",
+    "grazer",
+    "docile"
+   ],
+   "materials": [
+    "M_Cow_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "7a71c547-91ed-4f01-8751-6b4084a2bfca",
+    "bang": "c3c4c03a-aac0-484b-a6c2-e5604dd6538b",
+    "prompt": "ref"
+   },
+   "walk_speed": 1.0,
+   "run_speed": 4.5,
+   "shoulder_height": 1.45,
+   "leg_length": 0.689,
+   "graze_head_pitch_deg": -65.0,
+   "body_radius": 0.678
+  },
+  {
+   "id": "seagull",
+   "file": "seagull.glb",
+   "kind": "bird",
+   "size": [
+    1.32,
+    0.446,
+    0.607
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Wing_L",
+    "Wing_R",
+    "Tail",
+    "Legs"
+   ],
+   "length": 0.607,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.2653,
+     0.0938
+    ],
+    "Head": [
+     0.0,
+     0.2803,
+     -0.0576
+    ],
+    "Wing_L": [
+     -0.0577,
+     0.2699,
+     0.0699
+    ],
+    "Wing_R": [
+     0.0577,
+     0.2699,
+     0.0699
+    ],
+    "Tail": [
+     0.0,
+     0.3408,
+     0.2092
+    ],
+    "Legs": [
+     0.0,
+     0.1518,
+     0.0938
+    ]
+   },
+   "tris": 2754,
+   "tags": [
+    "coast",
+    "beach",
+    "marina",
+    "flock"
+   ],
+   "materials": [
+    "M_Seagull_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "acef6248-0937-4562-9cde-3c794b7e4372",
+    "bang": "e96ab8fe-68b4-4d7b-9e5a-e23c2c3a7abd",
+    "prompt": "text"
+   },
+   "walk_speed": 0.5,
+   "run_speed": 9.0,
+   "shoulder_height": 0.388,
+   "body_radius": 0.303,
+   "wing_span": 1.32,
+   "poses": {
+    "folded": {
+     "Wing_R": {
+      "rotation_degrees": [
+       102.0,
+       0.0,
+       90.0
+      ],
+      "scale": [
+       0.6,
+       1.0,
+       1.0
+      ]
+     },
+     "Wing_L": {
+      "rotation_degrees": [
+       102.0,
+       0.0,
+       -90.0
+      ],
+      "scale": [
+       0.6,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "flight": {
+     "Legs": {
+      "rotation_degrees": [
+       -80.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "flap_axis": "z"
+  },
+  {
+   "id": "pigeon",
+   "file": "pigeon.glb",
+   "kind": "bird",
+   "size": [
+    0.682,
+    0.187,
+    0.399
+   ],
+   "parts": [
+    "Body",
+    "Head",
+    "Wing_L",
+    "Wing_R",
+    "Tail",
+    "Legs"
+   ],
+   "length": 0.399,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.1221,
+     0.0148
+    ],
+    "Head": [
+     0.0,
+     0.1162,
+     -0.0822
+    ],
+    "Wing_L": [
+     -0.0443,
+     0.114,
+     -0.039
+    ],
+    "Wing_R": [
+     0.0443,
+     0.114,
+     -0.039
+    ],
+    "Tail": [
+     0.0,
+     0.1462,
+     0.0954
+    ],
+    "Legs": [
+     0.0,
+     0.063,
+     0.0148
+    ]
+   },
+   "tris": 2818,
+   "tags": [
+    "city",
+    "plaza",
+    "flock"
+   ],
+   "materials": [
+    "M_Pigeon_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "f4df97cd-f443-44bd-b8b4-78c39e369576",
+    "bang": "6a9f7cce-0971-405e-8da1-f8f4d47e966b",
+    "prompt": "text"
+   },
+   "walk_speed": 0.4,
+   "run_speed": 8.0,
+   "shoulder_height": 0.187,
+   "body_radius": 0.199,
+   "wing_span": 0.682,
+   "poses": {
+    "folded": {
+     "Wing_R": {
+      "rotation_degrees": [
+       102.0,
+       0.0,
+       90.0
+      ],
+      "scale": [
+       0.6,
+       1.0,
+       1.0
+      ]
+     },
+     "Wing_L": {
+      "rotation_degrees": [
+       102.0,
+       0.0,
+       -90.0
+      ],
+      "scale": [
+       0.6,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "flight": {
+     "Legs": {
+      "rotation_degrees": [
+       -80.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "flap_axis": "z"
+  },
+  {
+   "id": "fish_small",
+   "file": "fish_small.glb",
+   "kind": "fish",
+   "size": [
+    0.224,
+    0.241,
+    0.403
+   ],
+   "parts": [
+    "Body",
+    "Tail",
+    "Fin_L",
+    "Fin_R"
+   ],
+   "length": 0.403,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.0,
+     -0.0479
+    ],
+    "Tail": [
+     0.0,
+     -0.0082,
+     0.107
+    ],
+    "Fin_L": [
+     -0.0697,
+     -0.0178,
+     -0.0268
+    ],
+    "Fin_R": [
+     0.0697,
+     -0.0178,
+     -0.0268
+    ]
+   },
+   "tris": 439,
+   "tags": [
+    "reef",
+    "school",
+    "harmless"
+   ],
+   "materials": [
+    "M_FishSmall_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "0525f38d-ceb1-41d0-b0f4-ebb7ef1da70a",
+    "bang": "9d5b0f0c-a0e8-4fd1-961b-203a4feeadfe",
+    "prompt": "text"
+   },
+   "walk_speed": 0.8,
+   "run_speed": 3.0,
+   "shoulder_height": 0.0,
+   "body_radius": 0.112
+  },
+  {
+   "id": "shark",
+   "file": "shark.glb",
+   "kind": "fish",
+   "size": [
+    2.356,
+    1.47,
+    3.281
+   ],
+   "parts": [
+    "Body",
+    "Tail",
+    "Fin_L",
+    "Fin_R"
+   ],
+   "length": 3.281,
+   "pivots": {
+    "Body": [
+     0.0,
+     0.1627,
+     -0.2658
+    ],
+    "Tail": [
+     0.0,
+     -0.0544,
+     1.1057
+    ],
+    "Fin_L": [
+     -0.4404,
+     -0.2145,
+     -0.246
+    ],
+    "Fin_R": [
+     0.4404,
+     -0.2145,
+     -0.246
+    ]
+   },
+   "tris": 4382,
+   "tags": [
+    "deep_water",
+    "predator",
+    "dangerous"
+   ],
+   "materials": [
+    "M_Shark_Rodin"
+   ],
+   "source": "hyper3d_rodin",
+   "hyper3d": {
+    "generation": "bc8cecbd-6a46-490e-a33a-4fc82d25fa6d",
+    "bang": "a061b6b3-4ccf-417a-856f-1c74876a2568",
+    "prompt": "text"
+   },
+   "walk_speed": 1.5,
+   "run_speed": 7.0,
+   "shoulder_height": 0.0,
+   "body_radius": 1.178
+  }
+ ]
+}
