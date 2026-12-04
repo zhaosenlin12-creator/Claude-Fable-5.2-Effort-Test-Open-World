@@ -278,7 +278,7 @@ func select_weapon(id: String) -> void:
 
 func _check_vehicle_weapon() -> void:
 	if state == "vehicle" and not Defs.WEAPONS[weapons.cur].get("driveby", false) and weapons.cur != "fists":
-		G.notify("%s can't be used while driving" % Defs.WEAPONS[weapons.cur].name, 2.0)
+		G.notify(I18n.t("%s can't be used while driving") % I18n.t(Defs.WEAPONS[weapons.cur].name), 2.0)
 
 
 # ------------------------------------------------------------------ on foot
@@ -342,7 +342,7 @@ func _ground(dt: float) -> void:
 				return
 			_try_mantle(2.3)
 		if _air_t > 1.1 and has_chute and G.hud:
-			G.hud.hint("SPACE — open parachute")
+			G.hud.hint(I18n.t("SPACE — open parachute"))
 	move_and_slide()
 	# push light props
 	for i in get_slide_collision_count():
@@ -733,7 +733,7 @@ func _respawn() -> void:
 	velocity = Vector3.ZERO
 	if G.hud:
 		G.hud.fade_in()
-		G.notify(("Released from custody. Fine: $%d, some ammo confiscated." if was_busted else "Discharged from St. Ember Medical. Bill: $%d.") % fee, 4.0)
+		G.notify((I18n.t("Released from custody. Fine: $%d, some ammo confiscated.") if was_busted else I18n.t("Discharged from St. Ember Medical. Bill: $%d.")) % fee, 4.0)
 	if G.env and not was_busted:
 		G.env.set_hour(G.env.hour + 3.0)
 

@@ -335,7 +335,7 @@ func try_bust(cop, dt: float) -> bool:
 		return false
 	bust_t += dt * 1.5
 	if G.hud:
-		G.hud.hint("Stay still to surrender — move to resist arrest")
+		G.hud.hint(I18n.t("Stay still to surrender — move to resist arrest"))
 	if bust_t > 1.8:
 		bust_t = 0.0
 		p.bust()

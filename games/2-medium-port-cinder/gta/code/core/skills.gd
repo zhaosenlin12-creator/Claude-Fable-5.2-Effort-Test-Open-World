@@ -13,7 +13,7 @@ func gain(n: String, amount: float) -> void:
 	var before: float = v[n]
 	v[n] = clamp(before + amount, 0.0, 1.0)
 	if int(v[n] * 10.0) > int(before * 10.0):
-		G.notify("%s skill increased (%d%%)" % [NAMES[n], int(v[n] * 100.0)], 3.0)
+		G.notify(I18n.t("%s skill increased (%d%%)") % [I18n.t(NAMES[n]), int(v[n] * 100.0)], 3.0)
 		if G.audio:
 			G.audio.play("pickup", -10.0)
 

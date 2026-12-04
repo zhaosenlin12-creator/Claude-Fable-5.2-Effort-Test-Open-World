@@ -106,7 +106,7 @@ func set_weather(name: String, instant := false) -> void:
 	if instant:
 		w = WEATHERS[name].duplicate()
 	if G.hud:
-		G.hud.notify("Weather: " + name.capitalize(), 2.0)
+		G.hud.notify(I18n.t("Weather: %s") % I18n.t(name.capitalize()), 2.0)
 
 
 func set_hour(h: float) -> void:

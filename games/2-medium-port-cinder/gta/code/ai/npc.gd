@@ -632,7 +632,7 @@ func _clerk(step: float) -> void:
 			_see_t += step
 			model.state = "handsup"
 			if G.hud:
-				G.hud.hint("Keep aiming to rob the till…")
+				G.hud.hint(I18n.t("Keep aiming to rob the till…"))
 			if _see_t > 3.0:
 				_see_t = 0.0
 				robbed = true

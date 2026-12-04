@@ -191,13 +191,13 @@ func _draw_hud() -> void:
 		_txt(Vector2(x - 260, y + 24), ("+$%d" if _money_d > 0 else "-$%d") % abs(_money_d), 18, Color(0.6, 1.0, 0.6) if _money_d > 0 else Color(1.0, 0.5, 0.4), HORIZONTAL_ALIGNMENT_RIGHT, 260)
 	y += 34
 	var w: Dictionary = p.weapons.d()
-	_txt(Vector2(x - 300, y + 20), w.name, 18, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT, 300)
+	_txt(Vector2(x - 300, y + 20), I18n.t(w.name), 18, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT, 300)
 	var at: String = p.weapons.ammo_text()
 	if at != "":
 		_txt(Vector2(x - 300, y + 44), at + ("  (reloading)" if p.weapons.reload_t > 0.0 else ""), 20, Color(1.0, 0.9, 0.6), HORIZONTAL_ALIGNMENT_RIGHT, 300)
 	# clock / district
 	if G.env:
-		_txt(Vector2(x - 300, vs.y - 24), "%s  ·  %s  ·  %s" % [G.world.district(G.player_pos()), G.env.time_string(), G.env.weather.capitalize()], 15, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, 300)
+		_txt(Vector2(x - 300, vs.y - 24), "%s  ·  %s  ·  %s" % [I18n.t(G.world.district(G.player_pos())), G.env.time_string(), I18n.t(G.env.weather.capitalize())], 15, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_RIGHT, 300)
 	# ---- vitals above minimap
 	var mp: Vector2 = minimap.position
 	var mw: float = minimap.size.x
@@ -207,9 +207,9 @@ func _draw_hud() -> void:
 		_bar(mp + Vector2(0, -30), Vector2(mw, 8), p.stamina, Color(0.95, 0.8, 0.25))
 	if p.state == "swim" and (p.breath < 0.99 or p.head_underwater()):
 		_bar(mp + Vector2(0, -42), Vector2(mw, 8), p.breath, Color(0.4, 0.85, 0.95))
-		_txt(mp + Vector2(mw + 8, -34), "AIR" + ("  (scuba)" if p.scuba else ""), 13)
+		_txt(mp + Vector2(mw + 8, -34), I18n.t("AIR") + (I18n.t("  (scuba)") if p.scuba else ""), 13)
 	if p.stealth:
-		_txt(mp + Vector2(mw + 10, -8), "STEALTH", 14, Color(0.6, 0.8, 1.0))
+		_txt(mp + Vector2(mw + 10, -8), I18n.t("STEALTH"), 14, Color(0.6, 0.8, 1.0))
 	# ---- vehicle cluster
 	if p.state == "vehicle" and p.vehicle and is_instance_valid(p.vehicle):
 		var v = p.vehicle
@@ -217,17 +217,17 @@ func _draw_hud() -> void:
 		var by = vs.y - 60.0
 		_txt(Vector2(bx - 100, by), "%d km/h" % int(abs(v.linear_velocity.length()) * 3.6), 28, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 200)
 		_bar(Vector2(bx - 90, by + 10), Vector2(180, 10), v.health / v.max_health, Color(0.9, 0.6, 0.2))
-		_txt(Vector2(bx - 150, by + 38), v.def.name, 14, Color(1, 1, 1, 0.8), HORIZONTAL_ALIGNMENT_CENTER, 300)
+		_txt(Vector2(bx - 150, by + 38), I18n.t(v.def.name), 14, Color(1, 1, 1, 0.8), HORIZONTAL_ALIGNMENT_CENTER, 300)
 		if v.kind in ["heli", "plane"]:
-			_txt(Vector2(bx + 110, by), "ALT %d m" % int(v.global_position.y), 18)
+			_txt(Vector2(bx + 110, by), I18n.t("ALT %d m") % int(v.global_position.y), 18)
 			if v.kind == "plane":
 				_bar(Vector2(bx - 90, by + 24), Vector2(180, 8), v.throttle_state, Color(0.4, 0.8, 1.0))
 				if v.grounded == 0 and v.speed < v.def.get("stall", 24.0) * 0.9:
-					_txt(Vector2(bx - 100, by - 34), "STALL", 22, Color(1, 0.3, 0.2), HORIZONTAL_ALIGNMENT_CENTER, 200)
+					_txt(Vector2(bx - 100, by - 34), I18n.t("STALL"), 22, Color(1, 0.3, 0.2), HORIZONTAL_ALIGNMENT_CENTER, 200)
 		if G.audio and G.audio.radio_on and G.audio.station > 0:
 			_txt(Vector2(bx - 150, 30), "♪ " + G.audio.STATIONS[G.audio.station], 14, Color(1, 1, 1, 0.7), HORIZONTAL_ALIGNMENT_CENTER, 300)
 	if p.state == "chute":
-		_txt(Vector2(vs.x * 0.5 - 100, vs.y - 60), "ALT %d m" % int(p.global_position.y - G.ground_y(p.global_position.x, p.global_position.z, p.global_position.y)), 22, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 200)
+		_txt(Vector2(vs.x * 0.5 - 100, vs.y - 60), I18n.t("ALT %d m") % int(p.global_position.y - G.ground_y(p.global_position.x, p.global_position.z, p.global_position.y)), 22, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 200)
 	# ---- crosshair
 	if p.state in ["ground", "cover", "vehicle"] and not (G.cam and G.cam.scoped) and (p.aiming or p.weapons.is_gun()) and not p.wheel_open:
 		var c2 = vs * 0.5
@@ -249,10 +249,10 @@ func _draw_hud() -> void:
 			verb = "Hijack"
 		elif nv.kind == "bike":
 			verb = "Ride"
-		_txt(Vector2(0, py), "[F]  %s %s" % [verb, nv.def.name], 17, Color(1, 1, 1, 0.9), HORIZONTAL_ALIGNMENT_CENTER, vs.x)
+		_txt(Vector2(0, py), I18n.t("[F]  %s %s") % [I18n.t(verb), I18n.t(nv.def.name)], 17, Color(1, 1, 1, 0.9), HORIZONTAL_ALIGNMENT_CENTER, vs.x)
 		py += 24
 	if _hint_t > 0.0:
-		_txt(Vector2(0, py), _hint, 17, Color(0.8, 0.95, 1.0), HORIZONTAL_ALIGNMENT_CENTER, vs.x)
+		_txt(Vector2(0, py), I18n.t(_hint), 17, Color(0.8, 0.95, 1.0), HORIZONTAL_ALIGNMENT_CENTER, vs.x)
 	if activity_text != "":
 		_txt(Vector2(0, 70), activity_text, 22, Color(1.0, 0.85, 0.4), HORIZONTAL_ALIGNMENT_CENTER, vs.x)
 	# ---- notifications (top-left)
@@ -260,22 +260,22 @@ func _draw_hud() -> void:
 	for n in notes:
 		var tw: float = f.get_string_size(n.t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		root.draw_rect(Rect2(18, ny - 18, tw + 20, 26), Color(0, 0, 0, 0.5 * clamp(n.d, 0.0, 1.0)))
-		root.draw_string(f, Vector2(28, ny), n.t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, clamp(n.d, 0.0, 1.0)))
+		root.draw_string(f, Vector2(28, ny), I18n.t(n.t), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, clamp(n.d, 0.0, 1.0)))
 		ny += 30
 	# ---- debug readouts
 	if G.cheats.fps:
 		_txt(Vector2(vs.x * 0.5 - 60, 22), "%d FPS" % int(_fps), 16, Color(0.6, 1.0, 0.6))
 	if G.cheats.coords:
 		var pp = G.player_pos()
-		_txt(Vector2(vs.x * 0.5 + 40, 22), "X %.0f  Y %.1f  Z %.0f   %s" % [pp.x, pp.y, pp.z, G.world.district(pp)], 15)
+		_txt(Vector2(vs.x * 0.5 + 40, 22), I18n.t("X %.0f  Y %.1f  Z %.0f   %s") % [pp.x, pp.y, pp.z, I18n.t(G.world.district(pp))], 15)
 	if G.cheats.god:
-		_txt(Vector2(22, vs.y - 6), "INVULNERABLE", 12, Color(1, 0.8, 0.3))
+		_txt(Vector2(22, vs.y - 6), I18n.t("INVULNERABLE"), 12, Color(1, 0.8, 0.3))
 	# ---- weapon wheel
 	if p.wheel_open:
 		_draw_wheel(vs)
 	if _big_t > 0.0:
 		var a2: float = clamp(_big_t, 0.0, 1.0)
-		_txt(Vector2(0, vs.y * 0.42), _big, 84, Color(_big_col.r, _big_col.g, _big_col.b, a2), HORIZONTAL_ALIGNMENT_CENTER, vs.x)
+		_txt(Vector2(0, vs.y * 0.42), I18n.t(_big), 84, Color(_big_col.r, _big_col.g, _big_col.b, a2), HORIZONTAL_ALIGNMENT_CENTER, vs.x)
 	_draw_fade(vs)
 
 
@@ -314,12 +314,12 @@ func _draw_wheel(vs: Vector2) -> void:
 		root.draw_string(f, tp + Vector2(-80, -6), cls.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 160, 13, tc)
 		if has:
 			var id: String = _wheel_items[cls]
-			root.draw_string(f, tp + Vector2(-80, 12), Defs.WEAPONS[id].name, HORIZONTAL_ALIGNMENT_CENTER, 160, 14, tc)
+			root.draw_string(f, tp + Vector2(-80, 12), I18n.t(Defs.WEAPONS[id].name), HORIZONTAL_ALIGNMENT_CENTER, 160, 14, tc)
 			var e: Dictionary = p.weapons.inv[id]
 			if Defs.WEAPONS[id].has("clip"):
 				root.draw_string(f, tp + Vector2(-80, 30), "%d / %d" % [e.clip, e.res], HORIZONTAL_ALIGNMENT_CENTER, 160, 13, tc)
 	_txt(Vector2(c.x - 150, c.y + 4), "WEAPONS", 20, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 300)
-	_txt(Vector2(c.x - 150, c.y + 24), "move mouse · release TAB", 12, Color(1, 1, 1, 0.7), HORIZONTAL_ALIGNMENT_CENTER, 300)
+	_txt(Vector2(c.x - 150, c.y + 24), I18n.t("move mouse · release TAB"), 12, Color(1, 1, 1, 0.7), HORIZONTAL_ALIGNMENT_CENTER, 300)
 
 
 func _star(c: Vector2, r: float, col: Color) -> void:

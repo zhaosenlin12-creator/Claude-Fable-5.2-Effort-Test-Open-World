@@ -95,7 +95,7 @@ func _ready() -> void:
 	map_ctl.anchor_bottom = 0.94
 	map_bg.add_child(map_ctl)
 	map_help = Label.new()
-	map_help.text = "MAP — mouse: move cursor · LMB / ENTER: set waypoint · RMB: clear · M / ESC: close"
+	map_help.text = I18n.t("MAP — mouse: move cursor · LMB / ENTER: set waypoint · RMB: clear · M / ESC: close")
 	map_help.position = Vector2(30, 14)
 	map_bg.add_child(map_help)
 
@@ -175,7 +175,7 @@ func _render() -> void:
 	panel.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = p.pause
-	title_lbl.text = p.title
+	title_lbl.text = I18n.t(p.title)
 	money_lbl.text = "$%d" % G.money
 	desc_lbl.text = ""
 	var items: Array = p.builder.call()
@@ -185,10 +185,10 @@ func _render() -> void:
 		var b = Button.new()
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var r: String = it.get("r", "")
-		b.text = it.t
+		b.text = I18n.t(it.t)
 		if r != "":
 			var rl = Label.new()
-			rl.text = r
+			rl.text = I18n.t(r)
 			rl.set_anchors_preset(Control.PRESET_FULL_RECT)
 			rl.offset_right = -12
 			rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -202,7 +202,7 @@ func _render() -> void:
 		var d: String = it.get("d", "")
 		var my = idx
 		b.focus_entered.connect(func():
-			desc_lbl.text = d
+			desc_lbl.text = I18n.t(d)
 			if stack.size() > 0:
 				stack[-1].sel = my)
 		b.mouse_entered.connect(func(): if not b.disabled: b.grab_focus())
@@ -287,7 +287,7 @@ func pay(cost: int) -> bool:
 		return true
 	if G.money < cost:
 		G.audio.play("ui_bad", -4.0)
-		G.notify("Not enough cash ($%d needed)" % cost, 2.0)
+		G.notify(I18n.t("Not enough cash ($%d needed)") % cost, 2.0)
 		return false
 	G.add_money(-cost)
 	G.audio.play("cash", -8.0)
@@ -394,6 +394,9 @@ func open_settings() -> void:
 			{"t": "Fullscreen", "r": "On" if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else "Off", "fn": func():
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 				refresh()},
+			{"t": "Language", "r": "中文" if I18n.get_lang() == "zh" else "English", "fn": func():
+				I18n.set_lang("en" if I18n.get_lang() == "zh" else "zh")
+				refresh()},
 		], true)
 
 
@@ -437,7 +440,7 @@ func _deliver_menu() -> void:
 					v.owner_tag = "player"
 					G.save.garage.remove_at(i)
 					close_all()
-					G.notify("Your %s was delivered to the kerb" % v.def.name, 3.0)})
+					G.notify(I18n.t("Your %s was delivered to the kerb") % I18n.t(v.def.name), 3.0)})
 		if out.is_empty():
 			out.append({"t": "No stored vehicles — use the home garage first", "off": true})
 		return out)
@@ -834,7 +837,7 @@ func _spawn_vehicle(id: String, at: Vector3):
 	var yaw: float = G.player.facing
 	var v = G.traffic.create(id, at + Vector3(0, 0.7, 0), yaw)
 	v.owner_tag = "player"
-	G.notify("%s ready" % v.def.name, 2.0)
+	G.notify(I18n.t("%s ready") % I18n.t(v.def.name), 2.0)
 	close_all()
 	return v
 

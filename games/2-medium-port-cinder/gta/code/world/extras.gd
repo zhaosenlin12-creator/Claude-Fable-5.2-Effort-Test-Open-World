@@ -146,7 +146,7 @@ func _collect(pk: Dictionary, p) -> bool:
 	match k:
 		"cash":
 			G.add_money(pk.amount)
-			G.notify("Picked up $%d" % pk.amount, 2.0)
+			G.notify(I18n.t("Picked up $%d") % pk.amount, 2.0)
 		"health":
 			if p.health >= p.max_health:
 				return false
@@ -185,7 +185,7 @@ func _collect(pk: Dictionary, p) -> bool:
 				if id == "grenade":
 					p.weapons.give(id, 3)
 				G.audio.play("pickup", -6.0)
-				G.notify(("Ammo for %s" if had else "Picked up %s") % Defs.WEAPONS[id].name, 2.0)
+				G.notify((I18n.t("Ammo for %s") if had else I18n.t("Picked up %s")) % I18n.t(Defs.WEAPONS[id].name), 2.0)
 	return true
 
 
@@ -342,7 +342,7 @@ func _update_train(dt: float) -> void:
 			_train_it.pos = door
 			_train_it.r = 5.0
 		if riding_train and G.hud:
-			G.hud.hint("[F] Get off at %s station" % _station_name(train_stop))
+			G.hud.hint(I18n.t("[F] Get off at %s station") % I18n.t(_station_name(train_stop)))
 			if Input.is_action_just_pressed("enter") or Input.is_action_just_pressed("interact"):
 				riding_train = false
 				p.leave_passenger(Vector3(train_x, 6.75, 3.4))
@@ -470,7 +470,7 @@ func _update_taxi(dt: float) -> void:
 			if d < 13.0:
 				taxi.ai.wait = 999.0
 				if G.hud and d < 6.0:
-					G.hud.hint("[F] Get in the taxi")
+					G.hud.hint(I18n.t("[F] Get in the taxi"))
 			if _taxi_t > 90.0:
 				taxi_cancel()
 		"riding":
@@ -495,7 +495,7 @@ func _update_taxi(dt: float) -> void:
 				taxi.ai.route = []
 				var out: Vector3 = taxi.door_pos(1.0) + Vector3(0, 0.3, 0)
 				p.leave_passenger(out)
-				G.notify("Taxi fare: $%d" % fare, 3.0)
+				G.notify(I18n.t("Taxi fare: $%d") % fare, 3.0)
 				taxi.owner_tag = "traffic"
 				taxi = null
 				taxi_state = ""
@@ -672,7 +672,7 @@ func on_chute_land(pos: Vector3) -> void:
 	if d < 10.0:
 		var reward = int(400 - d * 25.0)
 		G.add_money(reward)
-		G.notify("Precision landing! %.1f m from centre, +$%d" % [d, reward], 4.0)
+		G.notify(I18n.t("Precision landing! %.1f m from centre, +$%d") % [d, reward], 4.0)
 		G.audio.play("cash")
 
 
@@ -694,7 +694,7 @@ func _update_stunts(dt: float) -> void:
 			G.add_money(reward)
 			G.stats.stunts += 1
 			best["jump"] = max(best.get("jump", 0.0), dist)
-			G.notify("Stunt jump! %.0f m, %.1f s airtime  +$%d" % [dist, _air_time, reward], 4.0)
+			G.notify(I18n.t("Stunt jump! %.0f m, %.1f s airtime  +$%d") % [dist, _air_time, reward], 4.0)
 			G.audio.play("ui_ok")
 			if G.skills:
 				G.skills.gain("driving", 0.02)

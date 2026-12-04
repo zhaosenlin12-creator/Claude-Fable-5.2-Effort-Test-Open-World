@@ -48,3 +48,6 @@ DerivedDataCache/
 *.exe
 *.pck
 *.pdb
+
+# runtime screenshots from debug autotest
+screenshots/
